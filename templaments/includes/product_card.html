@@ -1,0 +1,29 @@
+<div class="col-lg-4 col-md-6 col-sm-6">
+    <div class="product__item">
+        <div class="product__item__pic set-bg" data-setbg="{{ anime.image.url }}">
+            <div class="ep">{{ anime.episodes }}</div>
+            <div class="comment"><i class="fa fa-comments"></i> {{ anime.comments|default:"0" }}</div>
+            <div class="view"><i class="fa fa-eye"></i> {{ anime.views|default:"0" }}</div>
+            <div class="product__item__back">
+                <span class="product__item__status {{ anime.status_class }}">{{ anime.status_label }}</span>
+                <p>{{ anime.description|default:"Qisqa description hali kiritilmagan."|truncatechars:120 }}</p>
+                <div class="product__item__meta">
+                    {% if anime.is_ongoing %}
+                        <span>Chiqish sanasi</span>
+                        <strong>{{ anime.release_date|default:"Tez orada" }}</strong>
+                    {% else %}
+                        <span>Holati</span>
+                        <strong>Tugallangan</strong>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="product__item__text">
+            <ul>
+                <li>{{ anime.status_label }}</li>
+                {% if anime.genres %}<li>{{ anime.genres }}</li>{% endif %}
+            </ul>
+            <h5><a href="#">{{ anime.title }}</a></h5>
+        </div>
+    </div>
+</div>

@@ -2340,3 +2340,141 @@ ol {
 		padding: 18px 20px 20px;
 	}
 }
+
+/*---------------------------------------------------
+  Product Card – 3D Flip Effect (Anime theme)
+---------------------------------------------------*/
+.product__item {
+	perspective: 1200px;
+}
+
+.product__item__pic {
+	overflow: hidden;
+	transform-style: preserve-3d;
+	transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+	cursor: pointer;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.product__item__pic .ep,
+.product__item__pic .comment,
+.product__item__pic .view {
+	z-index: 3;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transition: opacity 0.3s ease;
+}
+
+.product__item__pic::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border-radius: 5px;
+	background:
+		radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+		linear-gradient(135deg, #e53637 0%, #b71c1f 40%, #0b0c2a 100%);
+	z-index: 1;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transform: rotateY(-180deg);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.product__item__back {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 28px 22px;
+	text-align: center;
+	color: #ffffff;
+	z-index: 2;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transform: rotateY(-180deg);
+}
+
+.product__item__pic:not(:has(.product__item__back))::before {
+	content: "Qisqa description qo'shilmagan";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 28px 22px;
+	text-align: center;
+	font-size: 14px;
+	line-height: 22px;
+	color: #ffffff;
+	z-index: 2;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transform: rotateY(-180deg);
+}
+
+.product__item__back p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 22px;
+	color: #f4f4f4;
+}
+
+.product__item__status {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 50px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+.product__item__status.is-ongoing {
+	background: #e53637;
+	color: #ffffff;
+}
+
+.product__item__status.is-completed {
+	background: #ffffff;
+	color: #0b0c2a;
+}
+
+.product__item__meta span,
+.product__item__meta strong {
+	display: block;
+}
+
+.product__item__meta span {
+	margin-bottom: 4px;
+	font-size: 12px;
+	color: #b7b7b7;
+}
+
+.product__item__meta strong {
+	font-size: 16px;
+	color: #ffffff;
+}
+
+.product__item:hover .product__item__pic {
+	transform: rotateY(-180deg);
+}
+
+.product__item:hover .product__item__pic .ep,
+.product__item:hover .product__item__pic .comment,
+.product__item:hover .product__item__pic .view {
+	opacity: 0;
+}
+
+.product__item__text h5 a {
+	transition: color 0.3s ease;
+}
+
+.product__item:hover .product__item__text h5 a {
+	color: #e53637;
+}
